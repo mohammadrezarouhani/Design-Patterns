@@ -23,8 +23,8 @@ class HtmlElement:
 
         lines.append(f'{i}</{self.name}>')
         return '\n'.join(lines)
-    
     def __str__(self):
+    
         return self.__str(0)
     
 

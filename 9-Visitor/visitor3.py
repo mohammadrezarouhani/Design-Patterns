@@ -59,7 +59,7 @@ class Electronics(Product):
 class Clothing(Product):
     def accept(self, visitor: DiscountVisitor):
         visitor.apply_clothing_discount(self)
-
+ 
 
 class Grocery(Product):
     def accept(self, visitor: DiscountVisitor):

@@ -2,14 +2,14 @@ from abc import abstractmethod, ABC
 
 
 class Command(ABC):
-    
+
     @abstractmethod
     def execute(self):
         pass
 
 
 class Button:
-    def __init__(self, command) -> None:
+    def __init__(self, command: Command) -> None:
         self.command = command
 
     def click(self):
@@ -18,19 +18,21 @@ class Button:
 
 class UserService:
     def add_user(self):
-        print('user added')
+        print("user added")
 
-class UserAddCommand(Command,UserService):
+
+class UserAddCommand(Command, UserService):
 
     def add_user(self):
         return super().add_user()
-    
+
     def execute(self):
         self.add_user()
         return super().execute()
-    
-if __name__=="__main__":
-    service=UserService()
-    command=UserAddCommand()
-    button=Button(command)
+
+
+if __name__ == "__main__":
+    service = UserService()
+    command = UserAddCommand()
+    button = Button(command)
     button.click()

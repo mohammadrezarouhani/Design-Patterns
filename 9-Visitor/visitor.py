@@ -4,17 +4,18 @@ from typing import List
 
 class HtmlNode(ABC):
     @abstractmethod
-    def execute(self, operation: 'Operation'):
+    def execute(self, operation: "Operation"):
         pass
+
 
 ## Nodes
 class AnchorNode(HtmlNode):
-    def execute(self, operation: 'Operation'):
+    def execute(self, operation: "Operation"):
         operation.apply_anchor(self)
 
 
 class HeadingNode(HtmlNode):
-    def execute(self, operation: 'Operation'):
+    def execute(self, operation: "Operation"):
         operation.apply_heading(self)
 
 
@@ -37,7 +38,6 @@ class Highlight(Operation):
         print("Highlighting anchor")
 
 
-
 # our main executable class
 class HtmlDocument:
     def __init__(self):
@@ -49,8 +49,6 @@ class HtmlDocument:
     def execute(self, operation: Operation):
         for node in self.nodes:
             node.execute(operation)
-
-
 
 
 if __name__ == "__main__":
