@@ -58,11 +58,11 @@ class TriangleShape(Shape):
         self.radius *= factor
 
 
-circle1 = CircleShape(1, 2, 3, CircleApi())
-circle2 = TriangleShape(5, 7, 11, TriangleApi())
+circle = CircleShape(1, 2, 3, CircleApi())
+triangle = TriangleShape(5, 7, 11, TriangleApi())
 
-circle1.draw()
-circle2.draw()
+circle.draw()
+triangle.draw()
 
-circle1.resize(2)
-circle1.draw()
+circle.resize(2)
+triangle.draw()
